@@ -19,6 +19,20 @@ Open `index.html` and edit the block under `/* Edit these details */`:
 
 Then remove the "Draft: ..." line in the `<footer>`.
 
+## Invite links
+
+Send each guest the link that fits them:
+
+| Guest | Link |
+|---|---|
+| Full invite (Tilak, Haldi, Sangeet, Wedding) | https://anujsrivastava199701.github.io/Anuj-weds-swati/?c=f |
+| Full invite, Delhi NCR guest (no stay question) | https://anujsrivastava199701.github.io/Anuj-weds-swati/?c=fn |
+| Wedding only | https://anujsrivastava199701.github.io/Anuj-weds-swati/?c=w |
+| Wedding only, Delhi NCR guest (no stay question) | https://anujsrivastava199701.github.io/Anuj-weds-swati/?c=wn |
+
+A link with no `?c=` shows the full invite. Guests on the `f`/`w` links can still pick "Delhi NCR", which also hides the stay question. The Sheet records which link each guest used.
+Which functions belong to each invite is set in `INVITES` in `index.html`; dates and times are in `DAYS`.
+
 ## 2. Connect the Google Sheet
 
 1. Create a new Google Sheet (keep it **private**; don't share it with anyone who doesn't need it).

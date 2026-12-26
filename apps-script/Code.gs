@@ -10,8 +10,9 @@
 const SHEET = 'RSVP';
 const HEAD = ['Submitted', 'Updated', 'Reply ID', 'Name', 'Phone', 'Invited by', 'Coming',
   'Adults', 'Children', 'Total guests', 'Functions', 'Needs stay', 'Arriving', 'Leaving',
-  'From', 'Note', 'Language'];
-const FUNCTIONS = ['Mehendi', 'Haldi', 'Sangeet', 'Wedding']; // must match DAYS[].en[0] in index.html
+  'City', 'Note', 'Language', 'Invite link', 'Travelling from'];
+const FUNCTIONS = ['Tilak', 'Haldi', 'Sangeet', 'Wedding']; // must match DAYS[].en[0] in index.html
+const INVITES = { f: 'Full', w: 'Wedding only', fn: 'Full (NCR)', wn: 'Wedding only (NCR)' };
 const MAX_ROWS = 3000;      // hard stop against spam filling the sheet
 const MAX_PER_MINUTE = 40;  // replies accepted per minute across everyone
 
@@ -62,7 +63,8 @@ function clean(d) {
   if (!name || !coming) return null;
 
   const no = coming === 'No';
-  const stay = no ? '' : one(d.stay, ['Yes', 'No']);
+  const area = no ? '' : one(d.area, ['Delhi NCR', 'Outside NCR']);
+  const stay = no || area === 'Delhi NCR' ? '' : one(d.stay, ['Yes', 'No']);
   const adults = no ? 0 : int(d.adults, 1, 50);
   const children = no ? 0 : int(d.children, 0, 50);
   const fx = no || !Array.isArray(d.functions) ? [] : FUNCTIONS.filter(f => d.functions.indexOf(f) >= 0);
@@ -73,7 +75,9 @@ function clean(d) {
     functions: fx.join(', '),
     arriving: stay === 'Yes' ? date(d.arriving) : '',
     leaving: stay === 'Yes' ? date(d.leaving) : '',
-    city: no ? '' : text(d.city, 80),
+    city: no || area === 'Delhi NCR' ? '' : text(d.city, 80),
+    area: area,
+    invite: INVITES[d.invite] || '',
     note: text(d.note, 500),
     lang: one(d.lang, ['en', 'hi'])
   };
@@ -84,7 +88,7 @@ function save(r) {
   if (!sh) return false;
   const now = new Date();
   const row = [now, now, r.id, r.name, r.phone, r.side, r.coming, r.adults, r.children,
-    r.adults + r.children, r.functions, r.stay, r.arriving, r.leaving, r.city, r.note, r.lang];
+    r.adults + r.children, r.functions, r.stay, r.arriving, r.leaving, r.city, r.note, r.lang, r.invite, r.area];
 
   const last = sh.getLastRow();
   if (last > 1) {
@@ -101,7 +105,7 @@ function save(r) {
   if (last > MAX_ROWS) return false;
   const at = last + 1;
   sh.getRange(at, 3, 1, 5).setNumberFormat('@');   // ID .. Coming stay as plain text
-  sh.getRange(at, 11, 1, 7).setNumberFormat('@');  // Functions .. Language stay as plain text
+  sh.getRange(at, 11, 1, 9).setNumberFormat('@');  // Functions .. Travelling from stay as plain text
   sh.getRange(at, 1, 1, 2).setNumberFormat('dd mmm yyyy, hh:mm');
   sh.getRange(at, 1, 1, row.length).setValues([row]);
   return true;
