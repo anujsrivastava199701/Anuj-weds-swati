@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Anuj and Swati's wedding</title>
-<meta name="claude:search" content="A wedding invitation for Swati and Anuj that opens from a sealed rani-pink envelope into a page with a marigold toran and falling flowers. Guests choose English or Hindi, read the legend of the Swati star, rub a pearl shell to reveal the date, see a countdown, the functions and the venue, and send an RSVP with headcount and stay. Shaadi e-invite, wedding card, digital invitation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Swati and Anuj are getting married">
 <meta property="og:description" content="Open the invitation and tell us if you are coming.">
-<!-- Replace og.jpg with the full link once hosted, e.g. https://USERNAME.github.io/swati-weds-anuj/og.jpg -->
-<meta property="og:image" content="og.jpg">
+<meta property="og:image" content="https://anujsrivastava199701.github.io/Anuj-weds-swati/og.jpg">
+<meta property="og:url" content="https://anujsrivastava199701.github.io/Anuj-weds-swati/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Amita:wght@400;700&display=swap">
 <style>
@@ -206,6 +208,7 @@ textarea{min-height:84px;resize:vertical}
 .step input::-webkit-inner-spin-button{appearance:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .two .lab{font-size:16px;margin-bottom:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #err{color:#a3101f;font-weight:600;margin-top:20px}
 #send,#save{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:20px;border:0;border-radius:30px;background:var(--teal);color:#fff;font:600 20px Mukta,sans-serif;text-decoration:none;cursor:pointer}
 #save:disabled{opacity:.65}
@@ -251,6 +254,7 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
   </div>
   <fieldset><label class="lab" for="msg" data-t="lmsg">Anything else for us?</label><textarea id="msg" placeholder="Food needs, help for elders, or just a wish" data-p="pmsg"></textarea></fieldset>
 
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
   <p id="err" role="alert" hidden></p>
   <button type="button" id="save" data-t="save" hidden>Send reply</button>
   <a id="send" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Send reply on WhatsApp</a>
@@ -387,7 +391,7 @@ const text=()=>{const {m,v}=SAY[lang],c=val('come'),st=val('stay'),L=[m[0]],add=
   add(10,str('msg'));return L.join('\n')};
 const data=()=>{let id=store.get('rsvp-id')||data.id;if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);data.id=id;store.set('rsvp-id',id)}
   const stay=val('stay'),on=stay==='Yes';
-  return{id,lang,side:val('side'),name:str('name'),phone:str('phone'),coming:val('come'),adults:num('adults'),children:num('kids'),functions:picked().map(d=>d.en[0]),stay,arriving:on?$('arrive').value:'',leaving:on?$('leave').value:'',city:str('city'),note:str('msg')}};
+  return{id,lang,side:val('side'),name:str('name'),phone:str('phone'),coming:val('come'),adults:num('adults'),children:num('kids'),functions:picked().map(d=>d.en[0]),stay,arriving:on?$('arrive').value:'',leaving:on?$('leave').value:'',city:str('city'),note:str('msg'),website:$('website').value}};
 let bad='';
 const complain=k=>{bad=k;$('err').hidden=!k;$('err').textContent=k?SAY[lang][k]:''};
 const thanks=()=>{$('dmsg').textContent=SAY[lang][{Yes:'yes',No:'no'}[val('come')]||'maybe']};
@@ -417,6 +421,5 @@ const boxRO=new ResizeObserver(fit);boxRO.observe($('shellbox'));
 speak(location.hash==='#hi'?'hi':location.hash==='#en'?'en':store.get('lang')==='hi'?'hi':'en');sync();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
