@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anuj and Swati's wedding</title>
+<meta name="claude:search" content="A wedding invitation for Swati and Anuj that opens from a sealed rani-pink envelope into a page with a marigold toran and falling flowers. Guests choose English or Hindi, read the legend of the Swati star, rub a pearl shell to reveal the date, see a countdown, the functions and the venue, and send an RSVP with headcount and stay. Shaadi e-invite, wedding card, digital invitation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Swati and Anuj are getting married">
+<meta property="og:description" content="Open the invitation and tell us if you are coming.">
+<!-- Replace og.jpg with the full link once hosted, e.g. https://USERNAME.github.io/swati-weds-anuj/og.jpg -->
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Amita:wght@400;700&display=swap">
+<style>
+/* Rani pink envelope, marigold, pearl ground, peacock teal for the night-sea story */
+:root{color-scheme:light;--head:"Cormorant Garamond","Amita",Georgia,serif;--script:"Great Vibes","Amita",cursive;--maroon:#43102c;--rani:#b3265a;--wine:#8c1c47;--marigold:#f08a2c;--gold:#ffc25e;--teal:#0c6a6c;--deep:#053840;--pearl:#fdeff0;--ink:#3a1026;--soft:#74465a}
+*{box-sizing:border-box;min-width:0}
+html.shut{overflow:hidden}
+body{margin:0;background:var(--pearl);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+:lang(hi):is(h1,h2,h3){line-height:1.3}:lang(hi):is(h2,h3){font-weight:400}
+h2{font-size:clamp(34px,8vw,50px);color:var(--wine)}
+p{margin:0}
+.in{width:min(100% - 40px,640px);margin-inline:auto;position:relative}
+.band{padding-block:clamp(56px,9vw,88px)}
+.sub{font-size:19px;margin-top:10px;color:var(--soft)}
+svg{display:block}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#env{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:18px;padding:20px;background:radial-gradient(circle at 50% 40%,#5e1838,var(--maroon) 70%);color:var(--pearl);text-align:center;cursor:pointer;transition:opacity .7s .75s,visibility 0s 1.45s}
+#env.open{opacity:0;visibility:hidden}
+#card{position:relative;width:min(82vw,380px,58vh);aspect-ratio:3/4;perspective:1200px}
+#card .body{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#c93263,var(--rani) 45%,#8f1d48);box-shadow:0 24px 50px #0007}
+#card .lines{position:absolute;inset:0;width:100%;height:100%}
+#flap{position:absolute;inset:0 0 auto;height:54%;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.3,1);z-index:2}
+#flap::before{content:"";position:absolute;inset:0;background:linear-gradient(#d9466f,#a8214f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+#env.open #flap{transform:rotateX(180deg)}
+#seal{position:absolute;left:50%;top:54%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#fdeff0 36%,#f0b4c4);box-shadow:0 0 0 6px #ffffff26,0 8px 18px #0006;font:clamp(26px,7.5vw,38px)/1 var(--script);color:var(--wine);transition:transform .5s,opacity .4s}
+#env.open #seal{transform:translate(-50%,-50%) scale(.4);opacity:0}
+#card .inv{position:absolute;left:0;right:0;bottom:10%;z-index:1;font:clamp(36px,10vw,52px)/1.2 var(--script);color:var(--gold)}
+#env .pick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#env .pick button{min-height:50px;padding:4px 22px;border-radius:26px;border:2px solid var(--pearl);background:none;color:#fff;font:600 17px/1.2 Mukta,sans-serif;cursor:pointer}
+#env .pick button:first-child{background:var(--pearl);color:var(--wine)}
+#env small{font-size:15px;color:#f3c6d4}
+</style>
+<div id="env" role="dialog" aria-label="Invitation">
+  <div id="card" aria-hidden="true">
+    <div class="body"></div>
+    <svg class="lines" viewBox="0 0 300 400" preserveAspectRatio="none"><path d="M0 400L150 216L300 400M0 0L150 216L300 0" stroke="#ffc25e" stroke-width="1.4" fill="none" opacity=".75"/><rect x="10" y="10" width="280" height="380" rx="4" stroke="#ffc25e" stroke-width="1" fill="none" opacity=".45"/></svg>
+    <div id="flap"></div>
+    <div id="seal">S&amp;A</div>
+    <p class="inv" data-t="inv">You're invited</p>
+  </div>
+  <div class="pick"><button type="button" id="go-en" lang="en">Open in English</button><button type="button" id="go-hi" lang="hi">हिन्दी में खोलें</button></div>
+  <small data-t="tap">Or tap anywhere to open</small>
+</div>
+
+<style>
+#bar{position:fixed;top:12px;right:12px;z-index:10;display:flex;height:46px;padding:2px;border-radius:24px;background:var(--maroon);box-shadow:0 2px 10px #0004}
+#bar button{min-width:72px;height:42px;border:0;border-radius:22px;background:none;color:var(--pearl);font:600 15px/1 Mukta,sans-serif;cursor:pointer}
+#bar button[aria-pressed=true]{display:none}
+#top{position:relative;overflow:hidden;text-align:center;padding:0 0 60px;background:linear-gradient(#fff6f1,var(--pearl))}
+#toran{width:100%;height:auto;min-height:96px}
+#rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#rain span{opacity:.75;position:absolute;top:-40px;width:26px;height:26px;animation:fall linear infinite;animation-play-state:paused}
+body.live #rain span{animation-play-state:running}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+#top .in{z-index:1}
+#top .om{font:600 24px var(--head);color:var(--marigold);margin-top:6px}
+#top .fam{font-size:18px;color:var(--soft);margin-top:4px}
+#top h1{font:400 clamp(64px,18vw,120px)/1.1 var(--script);color:var(--wine);margin-top:10px}
+#top h1:lang(hi){font:700 clamp(50px,14vw,92px)/1.3 "Amita",serif}
+#top h1 i{font-style:normal;color:var(--marigold);font-size:.6em;padding-inline:.12em}
+#top .req{font-size:19px;margin-top:10px}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:44px}
+#people>div{background:#fff;border-radius:20px;padding:28px 18px 24px;box-shadow:0 10px 30px #8c1c4714}
+.photo{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:400 64px var(--script);color:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold)}
+.photo.s{background:radial-gradient(circle at 35% 30%,#e0436f,var(--wine))}.photo.a{background:radial-gradient(circle at 35% 30%,#1d7f7d,var(--deep))}
+#people .who{font-size:15px;color:var(--marigold);font-weight:600}
+#people h3{font-size:32px;color:var(--wine);margin-top:4px}
+#people p{color:var(--soft);margin-top:6px}
+</style>
+<div id="bar" role="group" aria-label="Language, भाषा"><button type="button" id="to-en" lang="en">English</button><button type="button" id="to-hi" lang="hi">हिन्दी</button></div>
+<header id="top">
+  <svg id="toran" aria-hidden="true"></svg>
+  <div id="rain" aria-hidden="true"></div>
+  <div class="in">
+    <p class="om" data-t="om">ॐ  Shubh Vivah</p>
+    <p class="fam" data-t="fam">Together with their families</p>
+    <h1><span data-t="swati">Swati</span> <i data-t="and">&amp;</i> <span data-t="anuj">Anuj</span></h1>
+    <p class="req" data-t="req">invite you to celebrate the beginning of their forever</p>
+    <div id="people">
+      <div><div class="photo s" aria-hidden="true">S</div><p class="who" data-t="bride">The bride</p><h3 data-t="sfull">Swati Juyal</h3><p id="sfam"></p></div>
+      <div><div class="photo a" aria-hidden="true">A</div><p class="who" data-t="groom">The groom</p><h3 data-t="afull">Anuj Srivastava</h3><p id="afam"></p></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#tale{background:linear-gradient(var(--teal),var(--deep));color:var(--pearl);text-align:center;overflow:hidden}
+#tale h2{color:var(--gold)}
+#tale p{font-size:19px;margin:16px auto 0;max-width:30em}
+#star{width:120px;height:120px;margin:0 auto 18px;animation:turn 90s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+#trail{width:2px;height:90px;margin:28px auto 0;background:linear-gradient(#fff0,#fff9)}
+#dropx{width:20px;margin:-4px auto 0}
+</style>
+<main>
+<section id="tale" class="band"><div class="in">
+  <svg id="star" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <h2 data-t="t1">There is a star called Swati</h2>
+  <p data-t="t2">The old story says that when rain falls under this star, a single drop finds its way into a shell at the bottom of the sea.</p>
+  <p data-t="t3">The shell holds it close, and the drop becomes a pearl.</p>
+  <p data-t="t4">Together with our families, we invite you to be there when it does.</p>
+  <div id="trail" aria-hidden="true"></div>
+  <svg id="dropx" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 0C13 8 21 13 21 20a10 10 0 0 1-20 0C1 13 9 8 11 0Z" fill="#fff"/></svg>
+</div></section>
+
+<style>
+#date{background:var(--deep);color:var(--pearl);text-align:center;padding-top:8px}
+#date h2{color:var(--pearl)}
+#shellbox{position:relative;width:min(100%,360px);aspect-ratio:1;margin:28px auto 0}
+#shellbox svg{width:100%;height:100%}
+#shellbox .txt{position:absolute;left:14%;right:14%;top:36%;text-align:center;color:var(--wine)}
+#shellbox .txt b{display:block;font:400 clamp(24px,7vw,34px)/1.1 var(--head)}
+#shellbox .txt span{display:block;font-weight:600;margin-top:6px}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+#foil.gone{opacity:0;pointer-events:none}
+#reveal{margin-top:16px;min-height:46px;padding:0 18px;border:0;background:none;color:var(--gold);font:600 17px Mukta,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#count{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);margin-top:44px}
+#count div{width:clamp(66px,19vw,96px);padding:12px 0;border-radius:14px;background:#ffffff14}
+#count b{display:block;font:400 clamp(30px,8vw,44px)/1 var(--head);color:var(--gold)}
+#count span{font-size:14px}
+#cnote{margin-top:14px;color:#cfe6e4}
+#date .wave{display:block;width:100%;height:70px;margin-top:60px}
+</style>
+<section id="date"><div class="in">
+  <h2 data-t="sd">Save the date</h2>
+  <p class="sub" style="color:#cfe6e4" data-t="rub">Rub the shell with your finger to find the pearl</p>
+  <div id="shellbox">
+    <svg viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="170" fill="url(#pg)"/><circle cx="180" cy="180" r="170" fill="none" stroke="#ffc25e" stroke-width="3"/><circle cx="180" cy="180" r="156" fill="none" stroke="#efa9bf" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <defs><radialGradient id="pg" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fdeff0"/><stop offset="1" stop-color="#f0b4c4"/></radialGradient></defs></svg>
+    <div class="txt"><span data-t="wed">The wedding</span><b id="dbig"></b><span id="dplace"></span></div>
+    <canvas id="foil" aria-label="Shell covering the date. Rub to reveal." role="img"></canvas>
+  </div>
+  <button type="button" id="reveal" data-t="show">Show the date</button>
+  <div id="count" aria-label="Countdown"><div><b id="cd">–</b><span data-t="cdd">Days</span></div><div><b id="ch">–</b><span data-t="chh">Hours</span></div><div><b id="cm">–</b><span data-t="cmm">Minutes</span></div><div><b id="cs">–</b><span data-t="css">Seconds</span></div></div>
+  <p id="cnote"></p>
+</div>
+<svg class="wave" viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q140 0 300 26T620 22T800 34V71H0Z" fill="#f0b4c4"/><path d="M0 52Q160 22 360 48T800 46V71H0Z" fill="#fdeff0"/></svg>
+</section>
+
+<style>
+#fun h2,#fun>.in>.sub{text-align:center}
+#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
+#events article{border-radius:20px;padding:22px 22px 24px;color:#fff;position:relative;overflow:hidden}
+#events article svg{width:76px;height:76px;margin-bottom:10px}
+#events h3{font-size:34px}
+#events p{margin-top:4px}
+#events .when{font-weight:600;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff4d}
+</style>
+<section id="fun" class="band"><div class="in">
+  <h2 data-t="days">The celebrations</h2>
+  <p class="sub" data-t="days2">Come for one, stay for all of them</p>
+  <div id="events"></div>
+</div></section>
+
+<style>
+#venue{background:#fff6f1}
+#venue .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px #8c1c4714}
+#venue .box svg{width:70px;height:84px}
+#venue h3{font-size:28px;color:var(--wine)}
+#venue .box p{color:var(--soft)}
+#map[hidden]{display:none}
+#map{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:0 22px;border-radius:24px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
+</style>
+<section id="venue" class="band"><div class="in">
+  <h2 data-t="ven">The venue</h2>
+  <div class="box"><svg viewBox="0 0 70 84" aria-hidden="true"><path d="M35 82C35 82 4 50 4 31a31 31 0 0 1 62 0C66 50 35 82 35 82Z" fill="#b3265a"/><circle cx="35" cy="31" r="13" fill="url(#pg)"/></svg>
+    <div><h3 id="vname"></h3><p id="vcity"></p><a id="map" href="#" target="_blank" rel="noopener" data-t="dir" hidden>Get directions</a></div></div>
+</div></section>
+
+<style>
+#rsvp{background:var(--pearl);padding:72px 0 80px}
+#rsvp h2+p{margin-top:10px}
+fieldset{border:0;padding:0;margin:30px 0 0}
+legend,.lab{display:block;font-weight:600;font-size:19px;padding:0;margin-bottom:10px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:50px;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9a3b4;border-radius:10px;padding:10px 14px;appearance:none}
+textarea{min-height:84px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;flex:1 1 auto;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:50px;padding:8px 18px;border:2px solid #d9a3b4;border-radius:26px;background:#fff;text-align:center}
+.opts input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600}
+.opts input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e5bcc8}
+.row small{display:block;font-size:14px;color:var(--soft)}
+.step{display:flex;align-items:center}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font:600 24px/1 Mukta,sans-serif;cursor:pointer}
+.step input{width:56px;height:46px;border:0;background:none;text-align:center;font:400 28px var(--head);color:var(--ink);appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two .lab{font-size:16px;margin-bottom:6px}
+#err{color:#a3101f;font-weight:600;margin-top:20px}
+#send,#save{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:20px;border:0;border-radius:30px;background:var(--teal);color:#fff;font:600 20px Mukta,sans-serif;text-decoration:none;cursor:pointer}
+#save:disabled{opacity:.65}
+#copy{display:block;margin:12px auto 0;min-height:46px;padding:0 16px;border:0;background:none;color:var(--wine);font:600 17px Mukta,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#note{text-align:center;font-size:15px;color:var(--soft)}
+#rsvp [hidden]{display:none}
+#done{text-align:center;outline:0;padding:24px 0}#done svg{margin:0 auto 14px}#done p{font-size:19px}
+#again{min-height:48px;margin-top:20px;padding:0 24px;border:2px solid var(--wine);border-radius:26px;background:none;color:var(--wine);font:600 17px Mukta,sans-serif;cursor:pointer}
+footer{background:var(--wine);color:var(--pearl);text-align:center;padding:44px 0 52px}
+footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top:8px}footer small{display:block;font-size:14px;margin-top:22px;color:#ffdfe7}
+</style>
+<section id="rsvp"><form class="in" id="form" novalidate>
+  <h2 data-t="q">Will you be there?</h2>
+  <p data-t="q2">A quick reply helps us arrange rooms and meals for everyone.</p>
+
+  <fieldset><legend data-t="by">Who invited you?</legend><div class="opts">
+    <label><input type="radio" name="side" id="side-s" value="Swati's family"><span data-t="sides">Swati's family</span></label>
+    <label><input type="radio" name="side" id="side-a" value="Anuj's family"><span data-t="sidea">Anuj's family</span></label>
+  </div></fieldset>
+  <fieldset><label class="lab" for="name" data-t="lname">Your name</label><input type="text" id="name" autocomplete="name" placeholder="Name or family name" data-p="pname"></fieldset>
+  <fieldset><label class="lab" for="phone" data-t="lphone">Phone number, so we can share stay details</label><input type="tel" id="phone" autocomplete="tel"></fieldset>
+
+  <fieldset><legend data-t="come">Are you coming?</legend><div class="opts">
+    <label><input type="radio" name="come" id="come-yes" value="Yes"><span data-t="cy">Yes, we'll be there</span></label>
+    <label><input type="radio" name="come" id="come-maybe" value="Not sure yet"><span data-t="cm">Not sure yet</span></label>
+    <label><input type="radio" name="come" id="come-no" value="No"><span data-t="cn">Sorry, can't make it</span></label>
+  </div></fieldset>
+
+  <div id="more">
+    <fieldset><legend data-t="many">How many of you?</legend>
+      <div class="row"><label for="adults" data-t="ladults">Adults</label><div class="step"><button type="button" data-s="-1" aria-label="One adult fewer" data-a="a1">−</button><input type="number" inputmode="numeric" id="adults" value="2" min="1" max="50"><button type="button" data-s="1" aria-label="One adult more" data-a="a2">+</button></div></div>
+      <div class="row"><label for="kids"><span data-t="lkids">Children</span> <small data-t="u12">Under 12</small></label><div class="step"><button type="button" data-s="-1" aria-label="One child fewer" data-a="c1">−</button><input type="number" inputmode="numeric" id="kids" value="0" min="0" max="50"><button type="button" data-s="1" aria-label="One child more" data-a="c2">+</button></div></div>
+    </fieldset>
+    <fieldset><legend data-t="which">Which functions will you join?</legend><div class="opts" id="fx"></div></fieldset>
+    <fieldset><legend data-t="stay">Do you need a place to stay?</legend><div class="opts">
+      <label><input type="radio" name="stay" id="stay-yes" value="Yes"><span data-t="sy">Yes, please arrange</span></label>
+      <label><input type="radio" name="stay" id="stay-no" value="No"><span data-t="sn">No, we're sorted</span></label>
+    </div></fieldset>
+    <fieldset id="staymore" hidden>
+      <div class="two"><div><label class="lab" for="arrive" data-t="larr">Arriving on</label><input type="date" id="arrive"></div><div><label class="lab" for="leave" data-t="llea">Leaving on</label><input type="date" id="leave"></div></div>
+    </fieldset>
+    <fieldset><label class="lab" for="city" data-t="lcity">Travelling from</label><input type="text" id="city" placeholder="City" data-p="pcity"></fieldset>
+  </div>
+  <fieldset><label class="lab" for="msg" data-t="lmsg">Anything else for us?</label><textarea id="msg" placeholder="Food needs, help for elders, or just a wish" data-p="pmsg"></textarea></fieldset>
+
+  <p id="err" role="alert" hidden></p>
+  <button type="button" id="save" data-t="save" hidden>Send reply</button>
+  <a id="send" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Send reply on WhatsApp</a>
+  <button type="button" id="copy" data-t="copy">Copy reply instead</button>
+  <p id="note" data-t="note">WhatsApp opens with your reply filled in. Press send there to finish.</p>
+</form>
+<div class="in" id="done" tabindex="-1" hidden><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#pg)" stroke="#efa9bf"/><path d="M31 51l13 13 26-28" fill="none" stroke="#8c1c47" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-t="d1">Your reply is saved</h2><p id="dmsg"></p><button type="button" id="again" data-t="again">Change my reply</button></div>
+</section>
+</main>
+<footer><div class="in"><h2 data-t="f1">See you soon</h2><p data-t="f2">With love, Swati and Anuj</p><small>Draft: dates, venue, functions and family details are examples or still to be added.</small></div></footer>
+
+<script>
+{
+/* ---------- Edit these details ---------- */
+const SHEET_URL = '';      // Google Apps Script web app address, ends in /exec
+const PHONE = '';          // WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
+const DATE = '';           // wedding start for the countdown, e.g. '2027-02-12T19:00:00+05:30'
+const MAP = '';            // Google Maps link to the venue
+const INFO = {
+  en:{date:'Date coming soon', venue:'Venue coming soon', city:'City and address will be added here',
+      sfam:'Daughter of the Juyal family', afam:'Son of the Srivastava family'},
+  hi:{date:'तारीख जल्द बताएँगे', venue:'स्थान जल्द बताएँगे', city:'शहर और पता यहाँ जोड़ा जाएगा',
+      sfam:'जुयाल परिवार की सुपुत्री', afam:'श्रीवास्तव परिवार के सुपुत्र'}};
+const DAYS = [             // name, description, day / time / venue, in each language; colour; motif
+  {en:['Mehendi','Henna, chai and a lot of gossip.','Day and time coming soon'],
+   hi:['मेहंदी','मेहंदी, चाय और ढेर सारी गपशप।','दिन और समय जल्द बताएँगे'],c:'#2f7d4f',m:'leaf'},
+  {en:['Haldi','Wear yellow. It will end up yellow anyway.','Day and time coming soon'],
+   hi:['हल्दी','पीला पहनकर आइए, वैसे भी सब पीला होने वाला है।','दिन और समय जल्द बताएँगे'],c:'#d9781a',m:'bowl'},
+  {en:['Sangeet','Songs, dancing and families trying to outdo each other.','Day and time coming soon'],
+   hi:['संगीत','गाने, नाच और दोनों परिवारों का प्यारा मुकाबला।','दिन और समय जल्द बताएँगे'],c:'#7d3a63',m:'dhol'},
+  {en:['Wedding','The pheras, the blessings and the big dinner.','Day, time and venue coming soon'],
+   hi:['विवाह','फेरे, आशीर्वाद और शानदार दावत।','दिन, समय और स्थान जल्द बताएँगे'],c:'#b3265a',m:'mandap'}
+];
+/* ---------------------------------------- */
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Drawings */
+const flower=(x,y,r,a='#f08a2c',b='#ffc25e')=>`<g transform="translate(${x} ${y})">${Array.from({length:10},(_,i)=>`<circle r="${r*.42}" cx="${(r*.62*Math.cos(i*.628)).toFixed(1)}" cy="${(r*.62*Math.sin(i*.628)).toFixed(1)}" fill="${a}"/>`).join('')}<circle r="${r*.62}" fill="${b}"/><circle r="${r*.24}" fill="${a}"/></g>`;
+const toran=()=>{const w=Math.max(360,document.documentElement.clientWidth),n=Math.ceil(w/30),t=$('toran');t.setAttribute('viewBox',`0 0 ${w} 96`);
+  let s=`<path d="M0 10H${w}" stroke="#2f7d4f" stroke-width="4"/>`;
+  for(let i=0;i<=n;i++){const x=i*30;s+=`<path d="M${x+15} 12q8 14 0 22q-8-8 0-22Z" fill="#3f9a5f"/>`+flower(x,12,13,i%2?'#f08a2c':'#ffc25e',i%2?'#ffc25e':'#f08a2c')}
+  for(let x=60;x<w-30;x+=Math.max(90,w/7)){s+=`<path d="M${x} 20V76" stroke="#d9781a" stroke-width="2"/>`;for(let k=0;k<4;k++)s+=flower(x,30+k*14,6,k%2?'#ffc25e':'#f08a2c',k%2?'#f08a2c':'#ffc25e');s+=`<path d="M${x-5} 84h10l-5 8Z" fill="#ffc25e"/>`}
+  t.innerHTML=s};
+const rain=$('rain');rain.innerHTML=Array.from({length:9},(_,i)=>`<span style="left:${(i*11+4)%96}%;--x:${i%2?30:-30}px;animation-duration:${9+i%4*2.5}s;animation-delay:${-i*1.7}s"><svg viewBox="-14 -14 28 28">${flower(0,0,12)}</svg></span>`).join('');
+const ring=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join('');
+$('star').innerHTML=`<circle r="62" fill="#ffd27d22"/>`+ring(16,i=>i%2?`<path d="M0-74L4-40H-4Z" fill="#f7a978"/>`:`<path d="M0-98L6-34H-6Z" fill="#ffd27d"/><path d="M0-98L6-34H0Z" fill="#fff1cf"/>`)
+ +ring(12,()=>`<path d="M0-40Q11-26 0-12Q-11-26 0-40Z" fill="#b3265a" stroke="#ffd27d" stroke-width="1.5"/>`)+`<circle r="15" fill="#fff1cf"/>`;
+const MOTIF={leaf:`<path d="M38 70C38 40 50 20 66 8" stroke="#fff" stroke-width="3" fill="none"/>${[[46,46,-40],[54,30,-30],[40,58,30],[50,40,40],[60,20,-20]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5" transform="rotate(${r} ${x} ${y})" fill="#bfe3c6"/>`).join('')}`,
+ bowl:`<ellipse cx="38" cy="42" rx="30" ry="9" fill="#ffe08a"/><path d="M8 42a30 26 0 0 0 60 0Z" fill="#fff"/><path d="M8 42a30 26 0 0 0 60 0" stroke="#ffc25e" stroke-width="3" fill="none"/>${flower(30,40,7,'#fff6d6','#f08a2c')}${flower(48,38,6,'#fff6d6','#f08a2c')}`,
+ dhol:`<rect x="10" y="22" width="56" height="34" rx="17" fill="#ffc25e"/><ellipse cx="12" cy="39" rx="6" ry="17" fill="#fff"/><ellipse cx="64" cy="39" rx="6" ry="17" fill="#fff"/><path d="M18 24L30 54L42 24L54 54" stroke="#7d3a63" stroke-width="2.5" fill="none"/><path d="M24 10l-8 10M52 10l8 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+ mandap:`<path d="M10 30Q38 0 66 30Z" fill="#ffc25e"/><path d="M10 30H66" stroke="#fff" stroke-width="3"/><path d="M14 30V70M62 30V70" stroke="#fff" stroke-width="4"/><path d="M30 70h16l-3-8H33Z" fill="#fff"/><path d="M38 60c-7-5-5-12 0-20 5 8 7 15 0 20Z" fill="#ffc25e"/><path d="M38 58c-3-2-2-6 0-9 2 3 3 7 0 9Z" fill="#fff"/>`};
+$('events').innerHTML=DAYS.map((d,i)=>`<article style="background:${d.c}"><svg viewBox="0 0 76 76" aria-hidden="true">${MOTIF[d.m]}</svg><h3></h3><p></p><p class="when"></p></article>`).join('');
+$('fx').innerHTML=DAYS.map((d,i)=>`<label><input type="checkbox" id="fx-${i}" value="${esc(d.en[0])}" checked><span></span></label>`).join('');
+
+/* Language. English text is read from the page; Hindi is here. */
+const HI={inv:'आप आमंत्रित हैं',tap:'या कहीं भी छूकर खोलें',om:'ॐ  शुभ विवाह',fam:'अपने परिवारों के साथ',swati:'स्वाति',and:'संग',anuj:'अनुज',
+ req:'अपने जीवन के नए सफ़र की शुरुआत में आपको सादर आमंत्रित करते हैं',bride:'वधू',groom:'वर',sfull:'स्वाति जुयाल',afull:'अनुज श्रीवास्तव',
+ t1:'एक नक्षत्र है, नाम है स्वाति',t2:'पुरानी कहानी है कि जब इस नक्षत्र में बारिश होती है, तो एक बूँद समुद्र की गहराई में किसी सीप तक पहुँच जाती है।',
+ t3:'सीप उसे सहेजकर रखती है, और वही बूँद मोती बन जाती है।',t4:'उस बूँद को मोती बनते देखने के लिए, हम अपने परिवारों के साथ आपको सादर आमंत्रित करते हैं।',
+ sd:'तारीख याद रखिए',rub:'उँगली से सीप को रगड़िए और मोती ढूँढिए',wed:'विवाह',show:'तारीख दिखाएँ',cdd:'दिन',chh:'घंटे',cmm:'मिनट',css:'सेकंड',
+ days:'विवाह के कार्यक्रम',days2:'एक के लिए आइए, सबमें रुक जाइए',ven:'विवाह स्थल',dir:'रास्ता देखें',
+ q:'क्या आप आ रहे हैं?',q2:'आपके जवाब से हमें सबके ठहरने और खाने का इंतज़ाम करने में मदद मिलेगी।',by:'आपको किसने बुलाया है?',sides:'स्वाति का परिवार',sidea:'अनुज का परिवार',
+ lname:'आपका नाम',pname:'नाम या परिवार का नाम',lphone:'फ़ोन नंबर, ताकि ठहरने की जानकारी भेज सकें',
+ come:'क्या आप आएँगे?',cy:'हाँ, ज़रूर आएँगे',cm:'अभी तय नहीं',cn:'माफ़ कीजिए, नहीं आ पाएँगे',
+ many:'आप कितने लोग आएँगे?',ladults:'बड़े',lkids:'बच्चे',u12:'12 साल से कम',a1:'एक बड़ा कम करें',a2:'एक बड़ा जोड़ें',c1:'एक बच्चा कम करें',c2:'एक बच्चा जोड़ें',
+ which:'किन कार्यक्रमों में शामिल होंगे?',stay:'क्या ठहरने की व्यवस्था चाहिए?',sy:'हाँ, व्यवस्था कर दें',sn:'नहीं, हमारा इंतज़ाम है',
+ larr:'आने की तारीख',llea:'जाने की तारीख',lcity:'कहाँ से आ रहे हैं?',pcity:'शहर',lmsg:'और कुछ बताना चाहेंगे?',pmsg:'खाने की ज़रूरत, बुज़ुर्गों के लिए मदद, या बस एक शुभकामना',
+ save:'जवाब भेजें',wa:'WhatsApp पर जवाब भेजें',copy:'जवाब कॉपी करें',note:'WhatsApp में आपका जवाब लिखा हुआ खुलेगा। वहाँ भेजें दबाएँ।',
+ d1:'आपका जवाब मिल गया',again:'जवाब बदलें',f1:'जल्द मिलते हैं',f2:'सप्रेम, स्वाति और अनुज'};
+const SAY={en:{noname:'Please add your name.',nocome:'Please tell us if you are coming.',dates:'The leaving date is before the arriving date.',
+  busy:'Sending…',fail:'Your reply was not saved. Check your internet and try again, or send it on WhatsApp.',copied:'Reply copied',nocopy:'Copying is blocked here. Use the WhatsApp button.',
+  yes:'We are so happy you are coming.',maybe:'Come back to this page when you know, and change your reply.',no:'We will miss you. Thank you for telling us.',
+  soon:'The countdown starts once the date is fixed.',here:'The big day is here.',
+  m:["RSVP for Swati and Anuj's wedding",'Name','Coming','Adults','Children','Functions','Stay needed','Arriving','Leaving','From','Note','Phone','Invited by'],
+  v:{Yes:'Yes',No:'No','Not sure yet':'Not sure yet',"Swati's family":"Swati's family","Anuj's family":"Anuj's family",'':'Not decided'}},
+ hi:{noname:'कृपया अपना नाम लिखें।',nocome:'कृपया बताएँ कि आप आ रहे हैं या नहीं।',dates:'जाने की तारीख आने की तारीख से पहले है।',
+  busy:'भेज रहे हैं…',fail:'आपका जवाब सेव नहीं हुआ। इंटरनेट देखकर फिर से भेजें, या WhatsApp पर भेज दें।',copied:'जवाब कॉपी हो गया',nocopy:'यहाँ कॉपी नहीं हो सकता। WhatsApp वाला बटन दबाएँ।',
+  yes:'आप आ रहे हैं, हमें बहुत खुशी है।',maybe:'जब तय हो जाए, तो इसी पेज पर आकर अपना जवाब बदल दें।',no:'आपकी कमी खलेगी। बताने के लिए धन्यवाद।',
+  soon:'तारीख तय होते ही उलटी गिनती शुरू होगी।',here:'शुभ दिन आ गया है।',
+  m:['स्वाति और अनुज के विवाह के लिए जवाब','नाम','आएँगे','बड़े','बच्चे','कार्यक्रम','ठहरने की व्यवस्था','आने की तारीख','जाने की तारीख','कहाँ से','संदेश','फ़ोन','किसकी ओर से'],
+  v:{Yes:'हाँ',No:'नहीं','Not sure yet':'अभी तय नहीं',"Swati's family":'स्वाति का परिवार',"Anuj's family":'अनुज का परिवार','':'तय नहीं'}}};
+const parts=[['data-t',(e,v)=>v===undefined?e.textContent:e.textContent=v],['data-p',(e,v)=>v===undefined?e.placeholder:e.placeholder=v],['data-a',(e,v)=>v===undefined?e.getAttribute('aria-label'):e.setAttribute('aria-label',v)]]
+  .flatMap(([a,f])=>[...document.querySelectorAll(`[${a}]`)].map(e=>({e,f,k:e.getAttribute(a),en:f(e)})));
+let lang='en';
+const speak=l=>{lang=l;document.documentElement.lang=l;
+  for(const p of parts)p.f(p.e,l==='hi'?HI[p.k]:p.en);
+  const I=INFO[l];$('dbig').textContent=DATE?new Date(DATE).toLocaleDateString(l+'-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}):I.date;
+  $('dplace').textContent=I.venue;$('vname').textContent=I.venue;$('vcity').textContent=I.city;$('sfam').textContent=I.sfam;$('afam').textContent=I.afam;
+  DAYS.forEach((d,i)=>{[...$('events').children[i].querySelectorAll('h3,p')].forEach((e,j)=>e.textContent=d[l][j]);$('fx-'+i).nextSibling.textContent=d[l][0]});
+  for(const b of['to-en','to-hi'])$(b).setAttribute('aria-pressed',b.endsWith(l));tick()};
+if(MAP.startsWith('https://')){$('map').href=MAP;$('map').hidden=false}
+
+/* Countdown */
+const tick=()=>{const t=DATE?new Date(DATE)-Date.now():NaN,f=(id,v)=>$(id).textContent=v;
+  if(isNaN(t)){['cd','ch','cm','cs'].forEach(i=>f(i,'–'));$('cnote').textContent=SAY[lang].soon;return}
+  const s=Math.max(0,Math.floor(t/1000));f('cd',Math.floor(s/86400));f('ch',String(Math.floor(s/3600)%24).padStart(2,'0'));f('cm',String(Math.floor(s/60)%60).padStart(2,'0'));f('cs',String(s%60).padStart(2,'0'));
+  $('cnote').textContent=s?'':SAY[lang].here};
+setInterval(tick,1000);
+
+/* Envelope */
+const env=$('env');document.documentElement.classList.add('shut');
+const open=()=>{if(env.classList.contains('open'))return;env.classList.add('open');document.documentElement.classList.remove('shut');
+  setTimeout(()=>{env.hidden=true;document.body.classList.add('live');$('top').focus?.()},calm?0:1500)};
+env.addEventListener('click',open);
+
+/* Pearl foil */
+const cv=$('foil'),cx=cv.getContext('2d');let wiped=0,last=null;
+const paint=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;
+  const g=cx.createRadialGradient(w*.36,h*.3,4,w/2,h/2,w*.6);g.addColorStop(0,'#fff6e0');g.addColorStop(.5,'#f3d9b8');g.addColorStop(1,'#d9a874');
+  cx.globalCompositeOperation='source-over';cx.beginPath();cx.arc(w/2,h/2,w/2-8,0,7);cx.fillStyle=g;cx.fill();
+  cx.strokeStyle='#ffffffa0';cx.lineWidth=2;for(let i=0;i<14;i++){cx.beginPath();cx.moveTo(w/2,h*.92);const a=Math.PI*(1.08+i*.06);cx.lineTo(w/2+Math.cos(a)*w*.46,h*.92+Math.sin(a)*h*.8);cx.stroke()}
+  cx.fillStyle='#8c1c47';cx.font='600 18px Mukta,sans-serif';cx.textAlign='center';cx.fillText(lang==='hi'?'यहाँ रगड़िए':'Rub here',w/2,h*.52)};
+const gone=()=>{cv.classList.add('gone');$('reveal').hidden=true};
+const wipe=e=>{const r=cv.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];cx.globalCompositeOperation='destination-out';cx.lineWidth=46;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(...(last||p));cx.lineTo(...p);cx.stroke();last=p;
+  if(++wiped%12===0){const d=cx.getImageData(0,0,cv.width,cv.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]<40)c++;if(c/(d.length/64)>.55)gone()}};
+cv.addEventListener('pointerdown',e=>{last=null;cv.setPointerCapture(e.pointerId);wipe(e)});
+cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))wipe(e)});
+$('reveal').addEventListener('click',gone);
+
+/* RSVP */
+const form=$('form'),val=n=>form.querySelector(`[name=${n}]:checked`)?.value||'';
+const day=v=>v?new Date(v+'T00:00').toLocaleDateString(lang+'-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const num=i=>{const e=$(i);return Math.max(+e.min,Math.min(+e.max,Math.round(+e.value)||0))},str=i=>$(i).value.trim();
+const problem=()=>!str('name')?['name','noname']:!val('come')?['come-yes','nocome']
+  :val('come')!=='No'&&val('stay')==='Yes'&&$('arrive').value&&$('leave').value&&$('leave').value<$('arrive').value?['leave','dates']:null;
+const picked=()=>DAYS.filter((d,i)=>$('fx-'+i).checked);
+const text=()=>{const {m,v}=SAY[lang],c=val('come'),st=val('stay'),L=[m[0]],add=(i,x)=>x!==''&&L.push(m[i]+': '+x);
+  add(1,str('name'));add(12,val('side')&&v[val('side')]);add(11,str('phone'));add(2,v[c]);
+  if(c!=='No'){add(3,num('adults'));add(4,num('kids'));add(5,picked().map(d=>d[lang][0]).join(', ')||v['']);add(6,v[st]);
+    if(st==='Yes'){add(7,day($('arrive').value));add(8,day($('leave').value))}add(9,str('city'))}
+  add(10,str('msg'));return L.join('\n')};
+const data=()=>{let id=store.get('rsvp-id')||data.id;if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);data.id=id;store.set('rsvp-id',id)}
+  const stay=val('stay'),on=stay==='Yes';
+  return{id,lang,side:val('side'),name:str('name'),phone:str('phone'),coming:val('come'),adults:num('adults'),children:num('kids'),functions:picked().map(d=>d.en[0]),stay,arriving:on?$('arrive').value:'',leaving:on?$('leave').value:'',city:str('city'),note:str('msg')}};
+let bad='';
+const complain=k=>{bad=k;$('err').hidden=!k;$('err').textContent=k?SAY[lang][k]:''};
+const thanks=()=>{$('dmsg').textContent=SAY[lang][{Yes:'yes',No:'no'}[val('come')]||'maybe']};
+const wa=on=>{for(const i of['send','copy','note'])$(i).hidden=!on};
+const sync=()=>{$('more').hidden=val('come')==='No';$('staymore').hidden=val('stay')!=='Yes';
+  $('send').href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(text());if(bad&&bad!=='fail'&&!problem())complain('')};
+const check=()=>{const p=problem();complain(p?p[1]:'');if(p)$(p[0]).focus();return !p};
+form.addEventListener('input',sync);form.addEventListener('change',sync);form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.parentNode.querySelector('input');
+  i.value=Math.max(+i.min,Math.min(+i.max,(+i.value||0)+ +b.dataset.s));i.dispatchEvent(new Event('input',{bubbles:true}))});
+if(SHEET_URL){$('save').hidden=false;wa(false)}
+$('send').addEventListener('click',e=>{sync();if(!check())e.preventDefault()});
+$('copy').addEventListener('click',async()=>{if(!check())return;try{await navigator.clipboard.writeText(text());$('copy').textContent=SAY[lang].copied}catch{$('copy').textContent=SAY[lang].nocopy}});
+$('save').addEventListener('click',async()=>{if(!check())return;const b=$('save');b.disabled=true;b.textContent=SAY[lang].busy;
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),25000);let ok=false;
+  try{const res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(data()),signal:stop.signal});ok=(await res.json()).ok===true}catch{}
+  clearTimeout(timer);b.disabled=false;b.textContent=lang==='hi'?HI.save:'Send reply';
+  if(ok){complain('');wa(false);thanks();form.hidden=true;$('done').hidden=false;$('rsvp').scrollIntoView();$('done').focus({preventScroll:true})}else{complain('fail');sync();wa(true)}});
+$('again').addEventListener('click',()=>{$('done').hidden=true;form.hidden=false;$('rsvp').scrollIntoView()});
+
+const choose=l=>{speak(l);store.set('lang',l);if(location.hash)try{history.replaceState(null,'','#'+l)}catch{}
+  if(bad)complain(bad);thanks();sync();if(!cv.classList.contains('gone'))paint()};
+for(const l of['en','hi']){$('go-'+l).addEventListener('click',()=>choose(l));$('to-'+l).addEventListener('click',()=>choose(l))}
+addEventListener('hashchange',()=>{const l=location.hash.slice(1);if(l==='en'||l==='hi')choose(l)});
+const fit=()=>{toran();if(!cv.classList.contains('gone'))paint()};
+const boxRO=new ResizeObserver(fit);boxRO.observe($('shellbox'));
+speak(location.hash==='#hi'?'hi':location.hash==='#en'?'en':store.get('lang')==='hi'?'hi':'en');sync();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
