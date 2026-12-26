@@ -13,11 +13,10 @@ Open `index.html` and edit the block under `/* Edit these details */`:
 |---|---|
 | `SHEET_URL` | The Apps Script web app link from step 2 (ends in `/exec`) |
 | `PHONE` | WhatsApp number used as a backup, digits only, e.g. `91XXXXXXXXXX`. **This number is visible to anyone who opens the page**, so leave it `''` if you don't want it public |
-| `DATE` | Wedding start, e.g. `'2027-02-12T19:00:00+05:30'` |
 | `MAP` | Google Maps share link to the venue |
-| `INFO`, `DAYS` | Venue, city, family lines and the function names, times and descriptions |
-
-Then remove the "Draft: ..." line in the `<footer>`.
+| `PHOTOS` | Photo files added to the repo, e.g. `couple:'photos/couple.jpg'` |
+| `INFO`, `DAYS` | Venue, city, family lines, and each function's date, time and description. The countdown counts to the first function on the guest's invite |
+| `INVITES` | Which functions each invite link shows |
 
 ## Invite links
 
