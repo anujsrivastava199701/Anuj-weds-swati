@@ -3,7 +3,12 @@
 A scrollable wedding invitation hosted on GitHub Pages:
 https://anujsrivastava199701.github.io/Anuj-weds-swati/
 
-RSVPs (headcount, functions, stay) are saved to a private Google Sheet.
+It also has a "View as story" mode (top-left button) — a swipeable,
+Instagram-Stories-style card deck (cover, invite, one card per day of
+celebrations, RSVP nudge, thank-you) built from the same `DAYS`/`INFO`
+settings as the main page, so there's nothing extra to maintain.
+
+RSVPs (name + headcount) are saved to a private Google Sheet.
 
 ## 1. Fill in the details
 
