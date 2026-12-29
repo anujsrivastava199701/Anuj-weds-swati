@@ -181,7 +181,7 @@ body.live #rain span{animation-play-state:running}
     <canvas id="foil" aria-label="Shell covering the date. Rub to reveal." role="img"></canvas>
   </div>
   <button type="button" id="reveal" data-t="show">Show the date</button>
-  <div id="count" aria-label="Countdown"><div><b id="cd">–</b><span data-t="cdd">Days</span></div><div><b id="ch">–</b><span data-t="chh">Hours</span></div><div><b id="cm">–</b><span data-t="cmm">Minutes</span></div><div><b id="cs">–</b><span data-t="css">Seconds</span></div></div>
+  <div id="count" aria-label="Countdown" hidden><div><b id="cd">–</b><span data-t="cdd">Days</span></div><div><b id="ch">–</b><span data-t="chh">Hours</span></div><div><b id="cm">–</b><span data-t="cmm">Minutes</span></div><div><b id="cs">–</b><span data-t="css">Seconds</span></div></div>
   <p id="cnote"></p>
 </div>
 <svg class="wave" viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q140 0 300 26T620 22T800 34V71H0Z" fill="#f0b4c4"/><path d="M0 52Q160 22 360 48T800 46V71H0Z" fill="#fdeff0"/></svg>
@@ -204,27 +204,16 @@ body.live #rain span{animation-play-state:running}
 :lang(hi) .ev h4{font-weight:400}
 .ev p{color:var(--soft);margin-top:2px}
 .ev .when{font-size:15px;font-weight:600;color:var(--teal);margin-top:4px}
+.ev .where{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+.ev .where[hidden]{display:none}
+.ev .dir{display:inline-flex;align-items:center;min-height:38px;margin-top:8px;padding:0 16px;border-radius:20px;background:var(--wine);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.ev .dir[hidden]{display:none}
 </style>
 <section id="fun" class="band"><div class="in">
   <h2 data-t="days">The celebrations</h2>
   <p class="sub" id="days2" data-t="days2">Come for one, stay for all of them</p>
   <span data-orn></span>
   <div id="days"></div>
-</div></section>
-
-<style>
-#venue{background:#fff6f1}
-#venues{display:grid;gap:18px;margin-top:28px}
-#venue .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px #8c1c4714}
-#venue .box svg{width:70px;height:84px}
-#venue h3{font-size:28px;color:var(--wine)}
-#venue .box p{color:var(--soft)}
-#venue .box a[hidden]{display:none}
-#venue .box a{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:0 22px;border-radius:24px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
-</style>
-<section id="venue" class="band"><div class="in">
-  <h2 data-t="ven">The venue</h2>
-  <div id="venues"></div>
 </div></section>
 
 <style>
@@ -263,12 +252,11 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
 </style>
 <section id="rsvp"><form class="in" id="form" novalidate>
   <h2 data-t="q">Will you be there?</h2>
-  <p data-t="q2">A quick reply helps us arrange rooms and meals for everyone.</p>
   <p class="plea" data-t="plea">ज़रूर ज़रूर आइएगा — we can't wait to celebrate with you!</p>
 
   <fieldset><label class="lab" for="name" data-t="lname">Your name</label><input type="text" id="name" autocomplete="name" placeholder="Name or family name" data-p="pname"></fieldset>
   <fieldset><legend data-t="many">How many of you?</legend>
-    <div class="row"><label for="adults" data-t="ltotal">Total members</label><div class="step"><button type="button" data-s="-1" aria-label="One fewer" data-a="a1">−</button><input type="number" inputmode="numeric" id="adults" value="2" min="1" max="50"><button type="button" data-s="1" aria-label="One more" data-a="a2">+</button></div></div>
+    <div class="row"><label for="adults" data-t="ltotal">Total members</label><div class="step"><button type="button" data-s="-1" aria-label="One fewer" data-a="a1">−</button><input type="number" inputmode="numeric" id="adults" value="1" min="1" max="50"><button type="button" data-s="1" aria-label="One more" data-a="a2">+</button></div></div>
   </fieldset>
 
   <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
@@ -288,7 +276,6 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
 /* ---------- Edit these details ---------- */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx7IMwtVgcfRpN4oOsmrT65Onojxyk3jHYV5kp7MqJVy_nN0tSpfGQULTNVNqCI2Hen/exec';      // Google Apps Script web app address, ends in /exec
 const PHONE = '';          // WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
-const MAP = '';            // Google Maps link to the venue
 const PHOTOS = {couple:'', swati:'', anuj:''};  // add the file to the repo, then e.g. couple:'photos/couple.jpg'
 const INFO = {
   en:{date:'Date coming soon', venue:'See venue details below', city:'Noida, Uttar Pradesh',
@@ -296,13 +283,13 @@ const INFO = {
   hi:{date:'तारीख जल्द बताएँगे', venue:'विवरण नीचे देखें', city:'नोएडा, उत्तर प्रदेश',
       sfam:'जुयाल परिवार की सुपुत्री', afam:'श्रीवास्तव परिवार के सुपुत्र'}};
 const DAYS = [             // date YYYY-MM-DD and time HH:MM (24h); leave '' until fixed
-  {id:'tilak',date:'2027-03-02',time:'18:30',venue:'Opal Hall, Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#c2412d',m:'thali',
+  {id:'tilak',date:'2027-03-02',time:'18:30',venue:'Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#c2412d',m:'thali',
    en:['Tilak','Swati\'s brother Ashish Juyal arrives with the tilak, and Anuj\'s family welcomes him with open arms.','6:30 PM onwards'],
    hi:['तिलक','स्वाति के भाई आशीष जुयाल तिलक लेकर आएँगे, और अनुज का परिवार खुले दिल से उनका स्वागत करेगा।','शाम 6:30 बजे से']},
   {id:'haldi',date:'',time:'',c:'#d9781a',m:'bowl',
    en:['Haldi','Wear yellow. It will end up yellow anyway.','Time and venue coming soon'],
    hi:['हल्दी','पीला पहनकर आइए, वैसे भी सब पीला होने वाला है।','समय और स्थान जल्द बताएँगे']},
-  {id:'sangeet',date:'2027-03-02',time:'20:00',venue:'Opal Hall, Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#7d3a63',m:'dhol',
+  {id:'sangeet',date:'2027-03-02',time:'20:00',venue:'Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#7d3a63',m:'dhol',
    en:['Sangeet','Songs, dancing and families trying to outdo each other.','8:00 PM onwards'],
    hi:['संगीत','गाने, नाच और दोनों परिवारों का प्यारा मुकाबला।','रात 8:00 बजे से']},
   {id:'wedding',date:'2027-03-03',time:'',venue:'The Adiraa 52',map:'https://maps.app.goo.gl/mpWU1MumQeeiDuTk7',c:'#b3265a',m:'mandap',
@@ -344,16 +331,11 @@ $('mandala').innerHTML=ring(24,()=>`<path d="M0-98Q8-80 0-62Q-8-80 0-98Z" fill="
  +ring(12,()=>`<circle cy="-22" r="5" fill="#f08a2c"/>`)+`<circle r="96" fill="none" stroke="#b3265a" stroke-dasharray="1 5" stroke-linecap="round"/><circle r="14" fill="#f08a2c"/>`;
 const ORN=`<svg class="orn" viewBox="0 0 280 28" aria-hidden="true"><path d="M4 14H112M168 14H276" stroke="#e0a83c" stroke-width="1.5"/><circle cx="4" cy="14" r="2.5" fill="#e0a83c"/><circle cx="276" cy="14" r="2.5" fill="#e0a83c"/><path d="M118 14l6-5 6 5-6 5ZM150 14l6-5 6 5-6 5Z" fill="#e0a83c"/><g transform="translate(140 14)">${ring(8,()=>`<path d="M0-13Q5-6 0 0Q-5-6 0-13Z" fill="#e0a83c"/>`)}<circle r="4" fill="#b3265a"/></g></svg>`;
 document.querySelectorAll('[data-orn]').forEach(e=>e.outerHTML=ORN);
-$('days').innerHTML=GROUPS.map(g=>`<article class="day"><header><div class="medal" aria-hidden="true"><b></b><span></span></div><div><p class="dn"></p><h3></h3></div></header>${g.ev.map(d=>`<div class="ev"><div class="ic" style="background:${d.c}"><svg viewBox="0 0 76 76" aria-hidden="true">${MOTIF[d.m]}</svg></div><div><h4></h4><p></p><p class="when"></p></div></div>`).join('')}</article>`).join('');
+$('days').innerHTML=GROUPS.map(g=>`<article class="day"><header><div class="medal" aria-hidden="true"><b></b><span></span></div><div><p class="dn"></p><h3></h3></div></header>${g.ev.map(d=>`<div class="ev"><div class="ic" style="background:${d.c}"><svg viewBox="0 0 76 76" aria-hidden="true">${MOTIF[d.m]}</svg></div><div><h4></h4><p></p><p class="when"></p><small class="where" hidden></small><a class="dir" target="_blank" rel="noopener" hidden></a></div></div>`).join('')}</article>`).join('');
 $('days2').hidden=MINE.length<2;
 const pic=(el,src)=>{if(!src)return;const im=new Image();im.src=src;im.alt='';im.decoding='async';el.replaceChildren(im)};
 pic(document.querySelector('.photo.s'),PHOTOS.swati);pic(document.querySelector('.photo.a'),PHOTOS.anuj);
 if(PHOTOS.couple){pic($('couple'),PHOTOS.couple);$('couple').firstChild.alt='Swati and Anuj';$('couple').hidden=false}
-
-/* Venue(s): grouped from each function's own venue/map, falling back to one generic box until set */
-const PIN='<svg viewBox="0 0 70 84" aria-hidden="true"><path d="M35 82C35 82 4 50 4 31a31 31 0 0 1 62 0C66 50 35 82 35 82Z" fill="#b3265a"/><circle cx="35" cy="31" r="13" fill="#fdeff0"/></svg>';
-const VENUES=[...new Map(MINE.filter(d=>d.venue).map(d=>[d.venue,d.map])).keys()].map(venue=>({venue,map:MINE.find(d=>d.venue===venue).map,ids:MINE.filter(d=>d.venue===venue).map(d=>d.id)}));
-$('venues').innerHTML=(VENUES.length?VENUES:[{venue:'',map:MAP,ids:[]}]).map(()=>`<div class="box">${PIN}<div><h3></h3><p></p><a target="_blank" rel="noopener" hidden></a></div></div>`).join('');
 
 /* Language. English text is read from the page; Hindi is here. */
 const HI={inv:'आप आमंत्रित हैं',tap:'या कहीं भी छूकर खोलें',om:'ॐ  शुभ विवाह',fam:'अपने परिवारों के साथ',swati:'स्वाति',and:'संग',anuj:'अनुज',
@@ -361,8 +343,8 @@ const HI={inv:'आप आमंत्रित हैं',tap:'या कही�
  t1:'एक नक्षत्र है, नाम है स्वाति',t2:'पुरानी कहानी है कि जब इस नक्षत्र में बारिश होती है, तो एक बूँद समुद्र की गहराई में किसी सीप तक पहुँच जाती है।',
  t3:'सीप उसे सहेजकर रखती है, और वही बूँद मोती बन जाती है।',t4:'उस बूँद को मोती बनते देखने के लिए, हम अपने परिवारों के साथ आपको सादर आमंत्रित करते हैं।',
  sd:'तारीख याद रखिए',rub:'उँगली से सीप को रगड़िए और मोती ढूँढिए',wed:'विवाह',show:'तारीख दिखाएँ',cdd:'दिन',chh:'घंटे',cmm:'मिनट',css:'सेकंड',
- days:'विवाह के कार्यक्रम',days2:'एक के लिए आइए, सबमें रुक जाइए',ven:'विवाह स्थल',dir:'रास्ता देखें',
- q:'क्या आप आ रहे हैं?',q2:'आपके जवाब से हमें सबके ठहरने और खाने का इंतज़ाम करने में मदद मिलेगी।',
+ days:'विवाह के कार्यक्रम',days2:'एक के लिए आइए, सबमें रुक जाइए',dir:'रास्ता देखें',
+ q:'क्या आप आ रहे हैं?',
  plea:'ज़रूर ज़रूर आइएगा — हम आपके साथ जश्न मनाने का बेसब्री से इंतज़ार कर रहे हैं!',
  lname:'आपका नाम',pname:'नाम या परिवार का नाम',
  many:'आप कितने लोग आएँगे?',ltotal:'कुल सदस्य',a1:'एक कम करें',a2:'एक जोड़ें',
@@ -389,17 +371,16 @@ const speak=l=>{lang=l;document.documentElement.lang=l;
   const I=INFO[l],S=SAY[l],full={day:'numeric',month:'long',year:'numeric'},a=DATES[0],z=DATES[DATES.length-1];
   $('dbig').textContent=!a?I.date:a===z?on(a,full):a.slice(0,7)===z.slice(0,7)?on(a,{day:'numeric'})+S.both+on(z,full):on(a,full)+S.both+on(z,full);
   $('dplace').textContent=I.venue;$('sfam').textContent=I.sfam;$('afam').textContent=I.afam;
-  $('venues').querySelectorAll('.box').forEach((box,i)=>{
-    const v=VENUES.length?VENUES[i]:{venue:I.venue,map:MAP,ids:[]};
-    box.querySelector('h3').textContent=v.venue||I.venue;
-    box.querySelector('p').textContent=v.ids.length?v.ids.map(id=>MINE.find(d=>d.id===id)[l][0]).join(' · '):I.city;
-    const a=box.querySelector('a');
-    if(v.map&&v.map.startsWith('https://')){a.href=v.map;a.textContent=l==='hi'?HI.dir:'Get directions';a.hidden=false}else a.hidden=true
-  });
   GROUPS.forEach((g,i)=>{const c=$('days').children[i],q=x=>c.querySelector(x);
     q('.medal b').textContent=g.date?on(g.date,{day:'numeric'}):'✦';q('.medal span').textContent=g.date?on(g.date,{month:'short'}):'';
     q('.dn').textContent=!g.date?S.later:DATES.length>1?S.dayn[i]:'';q('h3').textContent=g.date?on(g.date,{weekday:'long',...full}):S.tba;
-    c.querySelectorAll('.ev').forEach((e,j)=>e.querySelectorAll('h4,p').forEach((x,k)=>x.textContent=g.ev[j][l][k]))});
+    c.querySelectorAll('.ev').forEach((e,j)=>{
+      const d=g.ev[j];
+      e.querySelectorAll('h4,p').forEach((x,k)=>x.textContent=d[l][k]);
+      const w=e.querySelector('.where'),dr=e.querySelector('.dir');
+      if(d.venue){w.textContent=d.venue;w.hidden=false}else w.hidden=true;
+      if(d.map){dr.href=d.map;dr.textContent=l==='hi'?HI.dir:'Get directions';dr.hidden=false}else dr.hidden=true
+    })});
   for(const b of['to-en','to-hi'])$(b).setAttribute('aria-pressed',b.endsWith(l));tick()};
 
 /* Countdown */
@@ -422,7 +403,7 @@ const paint=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.wid
   cx.globalCompositeOperation='source-over';cx.beginPath();cx.arc(w/2,h/2,w/2-8,0,7);cx.fillStyle=g;cx.fill();
   cx.strokeStyle='#ffffffa0';cx.lineWidth=2;for(let i=0;i<14;i++){cx.beginPath();cx.moveTo(w/2,h*.92);const a=Math.PI*(1.08+i*.06);cx.lineTo(w/2+Math.cos(a)*w*.46,h*.92+Math.sin(a)*h*.8);cx.stroke()}
   cx.fillStyle='#8c1c47';cx.font='600 18px Mukta,sans-serif';cx.textAlign='center';cx.fillText(lang==='hi'?'यहाँ रगड़िए':'Rub here',w/2,h*.52)};
-const gone=()=>{cv.classList.add('gone');$('reveal').hidden=true};
+const gone=()=>{cv.classList.add('gone');$('reveal').hidden=true;$('count').hidden=false};
 const wipe=e=>{const r=cv.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];cx.globalCompositeOperation='destination-out';cx.lineWidth=46;cx.lineCap='round';
   cx.beginPath();cx.moveTo(...(last||p));cx.lineTo(...p);cx.stroke();last=p;
   if(++wiped%12===0){const d=cx.getImageData(0,0,cv.width,cv.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]<40)c++;if(c/(d.length/64)>.55)gone()}};
@@ -442,7 +423,7 @@ let bad='';
 const complain=k=>{bad=k;$('err').hidden=!k;$('err').textContent=k?SAY[lang][k]:''};
 const thanks=()=>{$('dmsg').textContent=SAY[lang].yes};
 const wa=on=>{for(const i of['send','copy','note'])$(i).hidden=!on};
-const sync=()=>{$('send').href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(text());if(bad&&bad!=='fail'&&!problem())complain('')};
+const sync=()=>{$('save').disabled=!str('name');$('send').href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(text());if(bad&&bad!=='fail'&&!problem())complain('')};
 const check=()=>{const p=problem();complain(p?p[1]:'');if(p)$(p[0]).focus();return !p};
 form.addEventListener('input',sync);form.addEventListener('change',sync);form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.parentNode.querySelector('input');
@@ -465,7 +446,7 @@ const fit=()=>{toran();if(!cv.classList.contains('gone'))paint()};
 const boxRO=new ResizeObserver(fit);boxRO.observe($('shellbox'));
 if(!calm&&'IntersectionObserver'in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('main h2,main .sub,#people>div,#tale p,#shellbox,#count,.day,#venue .box').forEach(e=>{e.classList.add('rv');io.observe(e)});
+  document.querySelectorAll('main h2,main .sub,#people>div,#tale p,#shellbox,#count,.day').forEach(e=>{e.classList.add('rv');io.observe(e)});
   document.documentElement.classList.add('js')}
 speak(location.hash==='#hi'?'hi':location.hash==='#en'?'en':store.get('lang')==='hi'?'hi':'en');sync();
 }

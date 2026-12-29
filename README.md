@@ -13,9 +13,8 @@ Open `index.html` and edit the block under `/* Edit these details */`:
 |---|---|
 | `SHEET_URL` | The Apps Script web app link from step 2 (ends in `/exec`) |
 | `PHONE` | WhatsApp number used as a backup, digits only, e.g. `91XXXXXXXXXX`. **This number is visible to anyone who opens the page**, so leave it `''` if you don't want it public |
-| `MAP` | Google Maps share link to the venue |
 | `PHOTOS` | Photo files added to the repo, e.g. `couple:'photos/couple.jpg'` |
-| `INFO`, `DAYS` | Venue, city, family lines, and each function's date, time and description. The countdown counts to the first function on the guest's invite |
+| `INFO`, `DAYS` | Family lines, and each function's date, time, description, venue name and Google Maps share link (`venue`/`map` per entry in `DAYS` — each function can have its own venue). The countdown counts to the first function on the guest's invite |
 | `INVITES` | Which functions each invite link shows |
 
 ## Invite links
