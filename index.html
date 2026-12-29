@@ -154,6 +154,23 @@ body.live #rain span{animation-play-state:running}
 </div></section>
 
 <style>
+#moments{background:#fff6f1;text-align:center}
+#moments .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:30px}
+#moments .grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:inset 0 0 0 1px #edcf93,inset 0 0 0 6px #fff,inset 0 0 0 7px #f6e2b8,0 10px 30px #8c1c4714;display:block}
+</style>
+<section id="moments" class="band"><div class="in">
+  <h2 data-t="mom">A few moments</h2>
+  <span data-orn></span>
+  <div class="grid">
+    <img src="photos/moment1.jpg" alt="Anuj and Swati" loading="lazy">
+    <img src="photos/moment2.jpg" alt="Anuj and Swati" loading="lazy">
+    <img src="photos/moment3.jpg" alt="Anuj and Swati" loading="lazy">
+    <img src="photos/moment4.jpg" alt="Anuj and Swati" loading="lazy">
+    <img src="photos/moment5.jpg" alt="Swati" loading="lazy">
+  </div>
+</div></section>
+
+<style>
 #date{background:var(--deep);color:var(--pearl);text-align:center;padding-top:8px}
 #date h2{color:var(--pearl)}
 #shellbox{position:relative;width:min(100%,360px);aspect-ratio:1;margin:28px auto 0}
@@ -316,7 +333,7 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
 /* ---------- Edit these details ---------- */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx7IMwtVgcfRpN4oOsmrT65Onojxyk3jHYV5kp7MqJVy_nN0tSpfGQULTNVNqCI2Hen/exec';      // Google Apps Script web app address, ends in /exec
 const PHONE = '';          // WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
-const PHOTOS = {couple:'', swati:'', anuj:''};  // add the file to the repo, then e.g. couple:'photos/couple.jpg'
+const PHOTOS = {couple:'photos/couple.jpg', swati:'photos/swati.jpg', anuj:''};  // add the file to the repo, then e.g. couple:'photos/couple.jpg'
 const INFO = {
   en:{date:'Date coming soon', venue:'See venue details below', city:'Noida, Uttar Pradesh',
       sfam:'Daughter of the Juyal family', afam:'Son of the Srivastava family'},
@@ -383,6 +400,7 @@ const HI={inv:'आप आमंत्रित हैं',tap:'या कही�
  t1:'एक नक्षत्र है, नाम है स्वाति',t2:'पुरानी कहानी है कि जब इस नक्षत्र में बारिश होती है, तो एक बूँद समुद्र की गहराई में किसी सीप तक पहुँच जाती है।',
  t3:'सीप उसे सहेजकर रखती है, और वही बूँद मोती बन जाती है।',t4:'उस बूँद को मोती बनते देखने के लिए, हम अपने परिवारों के साथ आपको सादर आमंत्रित करते हैं।',
  sd:'तारीख याद रखिए',rub:'उँगली से सीप को रगड़िए और मोती ढूँढिए',wed:'विवाह',show:'तारीख दिखाएँ',cdd:'दिन',chh:'घंटे',cmm:'मिनट',css:'सेकंड',
+ mom:'कुछ खूबसूरत पल',
  days:'विवाह के कार्यक्रम',days2:'एक के लिए आइए, सबमें रुक जाइए',dir:'रास्ता देखें',
  q:'क्या आप आ रहे हैं?',
  plea:'ज़रूर ज़रूर आइएगा — हम आपके साथ जश्न मनाने का बेसब्री से इंतज़ार कर रहे हैं!',
@@ -539,7 +557,7 @@ const fit=()=>{toran();if(!cv.classList.contains('gone'))paint()};
 const boxRO=new ResizeObserver(fit);boxRO.observe($('shellbox'));
 if(!calm&&'IntersectionObserver'in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('main h2,main .sub,#people>div,#tale p,#shellbox,#count,.day').forEach(e=>{e.classList.add('rv');io.observe(e)});
+  document.querySelectorAll('main h2,main .sub,#people>div,#tale p,#shellbox,#count,.day,#moments .grid img').forEach(e=>{e.classList.add('rv');io.observe(e)});
   document.documentElement.classList.add('js')}
 speak(location.hash==='#hi'?'hi':location.hash==='#en'?'en':store.get('lang')==='hi'?'hi':'en');sync();
 }
