@@ -92,7 +92,7 @@ body.live #rain span{animation-play-state:running}
 #top .req{font-size:19px;margin-top:10px}
 #people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:44px}
 #people>div{background:#fff;border-radius:20px;padding:28px 18px 24px;box-shadow:inset 0 0 0 1px #edcf93,inset 0 0 0 6px #fff,inset 0 0 0 7px #f6e2b8,0 10px 30px #8c1c4714}
-.photo{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:400 64px var(--script);color:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold)}
+.photo{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:700 62px var(--head);color:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold)}
 .photo.s{background:radial-gradient(circle at 35% 30%,#e0436f,var(--wine))}.photo.a{background:radial-gradient(circle at 35% 30%,#1d7f7d,var(--deep))}
 #people .who{font-size:15px;color:var(--marigold);font-weight:600}
 #people h3{font-size:32px;color:var(--wine);margin-top:4px}
@@ -214,22 +214,23 @@ body.live #rain span{animation-play-state:running}
 
 <style>
 #venue{background:#fff6f1}
-#venue .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px #8c1c4714}
+#venues{display:grid;gap:18px;margin-top:28px}
+#venue .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px #8c1c4714}
 #venue .box svg{width:70px;height:84px}
 #venue h3{font-size:28px;color:var(--wine)}
 #venue .box p{color:var(--soft)}
-#map[hidden]{display:none}
-#map{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:0 22px;border-radius:24px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
+#venue .box a[hidden]{display:none}
+#venue .box a{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:0 22px;border-radius:24px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
 </style>
 <section id="venue" class="band"><div class="in">
   <h2 data-t="ven">The venue</h2>
-  <div class="box"><svg viewBox="0 0 70 84" aria-hidden="true"><path d="M35 82C35 82 4 50 4 31a31 31 0 0 1 62 0C66 50 35 82 35 82Z" fill="#b3265a"/><circle cx="35" cy="31" r="13" fill="url(#pg)"/></svg>
-    <div><h3 id="vname"></h3><p id="vcity"></p><a id="map" href="#" target="_blank" rel="noopener" data-t="dir" hidden>Get directions</a></div></div>
+  <div id="venues"></div>
 </div></section>
 
 <style>
 #rsvp{background:var(--pearl);padding:72px 0 80px}
 #rsvp h2+p{margin-top:10px}
+#rsvp .plea{margin-top:10px;font-weight:600;color:var(--rani);font-size:18px}
 fieldset{border:0;padding:0;margin:30px 0 0}
 legend,.lab{display:block;font-weight:600;font-size:19px;padding:0;margin-bottom:10px}
 input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:50px;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9a3b4;border-radius:10px;padding:10px 14px;appearance:none}
@@ -263,6 +264,7 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
 <section id="rsvp"><form class="in" id="form" novalidate>
   <h2 data-t="q">Will you be there?</h2>
   <p data-t="q2">A quick reply helps us arrange rooms and meals for everyone.</p>
+  <p class="plea" data-t="plea">ज़रूर ज़रूर आइएगा — we can't wait to celebrate with you!</p>
 
   <fieldset><legend data-t="by">Who invited you?</legend><div class="opts">
     <label><input type="radio" name="side" id="side-a" value="Anuj's family"><span data-t="sidea">Anuj's family</span></label>
@@ -310,7 +312,7 @@ footer h2{font:400 52px/1.2 var(--script);color:var(--pearl)}footer p{margin-top
 <div class="in" id="done" tabindex="-1" hidden><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#pg)" stroke="#efa9bf"/><path d="M31 51l13 13 26-28" fill="none" stroke="#8c1c47" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-t="d1">Your reply is saved</h2><p id="dmsg"></p><button type="button" id="again" data-t="again">Change my reply</button></div>
 </section>
 </main>
-<footer><div class="in"><span data-orn></span><h2 data-t="f1">See you soon</h2><p data-t="f2">With love, Anuj and Swati</p><small data-t="f3">Timings and venue will be shared soon.</small></div></footer>
+<footer><div class="in"><span data-orn></span><h2 data-t="f1">See you soon</h2><p data-t="f2">With love, Anuj and Swati</p><small data-t="f3">Haldi's date and the wedding time will be shared soon.</small></div></footer>
 
 <script>
 {
@@ -320,23 +322,23 @@ const PHONE = '';          // WhatsApp number with country code, digits only, e.
 const MAP = '';            // Google Maps link to the venue
 const PHOTOS = {couple:'', swati:'', anuj:''};  // add the file to the repo, then e.g. couple:'photos/couple.jpg'
 const INFO = {
-  en:{date:'Date coming soon', venue:'Venue coming soon', city:'City and address will be added here',
+  en:{date:'Date coming soon', venue:'See venue details below', city:'Noida, Uttar Pradesh',
       sfam:'Daughter of the Juyal family', afam:'Son of the Srivastava family'},
-  hi:{date:'तारीख जल्द बताएँगे', venue:'स्थान जल्द बताएँगे', city:'शहर और पता यहाँ जोड़ा जाएगा',
+  hi:{date:'तारीख जल्द बताएँगे', venue:'विवरण नीचे देखें', city:'नोएडा, उत्तर प्रदेश',
       sfam:'जुयाल परिवार की सुपुत्री', afam:'श्रीवास्तव परिवार के सुपुत्र'}};
 const DAYS = [             // date YYYY-MM-DD and time HH:MM (24h); leave '' until fixed
-  {id:'tilak',date:'2027-03-02',time:'',c:'#c2412d',m:'thali',
-   en:['Tilak','Swati\'s family welcomes Anuj with tilak and blessings.','Time and venue coming soon'],
-   hi:['तिलक','स्वाति का परिवार तिलक और आशीर्वाद के साथ अनुज का स्वागत करेगा।','समय और स्थान जल्द बताएँगे']},
+  {id:'tilak',date:'2027-03-02',time:'18:30',venue:'Opal Hall, Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#c2412d',m:'thali',
+   en:['Tilak','Swati\'s brother Ashish Juyal arrives with the tilak, and Anuj\'s family welcomes him with open arms.','6:30 PM onwards'],
+   hi:['तिलक','स्वाति के भाई आशीष जुयाल तिलक लेकर आएँगे, और अनुज का परिवार खुले दिल से उनका स्वागत करेगा।','शाम 6:30 बजे से']},
   {id:'haldi',date:'',time:'',c:'#d9781a',m:'bowl',
    en:['Haldi','Wear yellow. It will end up yellow anyway.','Time and venue coming soon'],
    hi:['हल्दी','पीला पहनकर आइए, वैसे भी सब पीला होने वाला है।','समय और स्थान जल्द बताएँगे']},
-  {id:'sangeet',date:'2027-03-02',time:'',c:'#7d3a63',m:'dhol',
-   en:['Sangeet','Songs, dancing and families trying to outdo each other.','Time and venue coming soon'],
-   hi:['संगीत','गाने, नाच और दोनों परिवारों का प्यारा मुकाबला।','समय और स्थान जल्द बताएँगे']},
-  {id:'wedding',date:'2027-03-03',time:'',c:'#b3265a',m:'mandap',
-   en:['Wedding','The pheras, the blessings and the big dinner.','Time and venue coming soon'],
-   hi:['विवाह','फेरे, आशीर्वाद और शानदार दावत।','समय और स्थान जल्द बताएँगे']}
+  {id:'sangeet',date:'2027-03-02',time:'20:00',venue:'Opal Hall, Shaurya Mystique',map:'https://maps.app.goo.gl/b6X7dLsXa4sWrSE89',c:'#7d3a63',m:'dhol',
+   en:['Sangeet','Songs, dancing and families trying to outdo each other.','8:00 PM onwards'],
+   hi:['संगीत','गाने, नाच और दोनों परिवारों का प्यारा मुकाबला।','रात 8:00 बजे से']},
+  {id:'wedding',date:'2027-03-03',time:'',venue:'The Adiraa 52',map:'https://maps.app.goo.gl/mpWU1MumQeeiDuTk7',c:'#b3265a',m:'mandap',
+   en:['Wedding','Jaimala, the pheras and a tearful bidaai — followed by a big feast.','Time coming soon'],
+   hi:['विवाह','जयमाला, फेरे और भावुक विदाई — साथ में शानदार दावत।','समय जल्द बताएँगे']}
 ];
 /* Invite links: share the site link with ?c=CODE at the end.
    f = all functions, w = wedding only. Add n for Delhi NCR guests (no stay question): fn, wn.
@@ -380,6 +382,11 @@ const pic=(el,src)=>{if(!src)return;const im=new Image();im.src=src;im.alt='';im
 pic(document.querySelector('.photo.s'),PHOTOS.swati);pic(document.querySelector('.photo.a'),PHOTOS.anuj);
 if(PHOTOS.couple){pic($('couple'),PHOTOS.couple);$('couple').firstChild.alt='Swati and Anuj';$('couple').hidden=false}
 
+/* Venue(s): grouped from each function's own venue/map, falling back to one generic box until set */
+const PIN='<svg viewBox="0 0 70 84" aria-hidden="true"><path d="M35 82C35 82 4 50 4 31a31 31 0 0 1 62 0C66 50 35 82 35 82Z" fill="#b3265a"/><circle cx="35" cy="31" r="13" fill="#fdeff0"/></svg>';
+const VENUES=[...new Map(MINE.filter(d=>d.venue).map(d=>[d.venue,d.map])).keys()].map(venue=>({venue,map:MINE.find(d=>d.venue===venue).map,ids:MINE.filter(d=>d.venue===venue).map(d=>d.id)}));
+$('venues').innerHTML=(VENUES.length?VENUES:[{venue:'',map:MAP,ids:[]}]).map(()=>`<div class="box">${PIN}<div><h3></h3><p></p><a target="_blank" rel="noopener" hidden></a></div></div>`).join('');
+
 /* Language. English text is read from the page; Hindi is here. */
 const HI={inv:'आप आमंत्रित हैं',tap:'या कहीं भी छूकर खोलें',om:'ॐ  शुभ विवाह',fam:'अपने परिवारों के साथ',swati:'स्वाति',and:'संग',anuj:'अनुज',
  req:'अपने जीवन के नए सफ़र की शुरुआत में आपको सादर आमंत्रित करते हैं',bride:'वधू',groom:'वर',sfull:'स्वाति जुयाल',afull:'अनुज श्रीवास्तव',
@@ -387,14 +394,16 @@ const HI={inv:'आप आमंत्रित हैं',tap:'या कही�
  t3:'सीप उसे सहेजकर रखती है, और वही बूँद मोती बन जाती है।',t4:'उस बूँद को मोती बनते देखने के लिए, हम अपने परिवारों के साथ आपको सादर आमंत्रित करते हैं।',
  sd:'तारीख याद रखिए',rub:'उँगली से सीप को रगड़िए और मोती ढूँढिए',wed:'विवाह',show:'तारीख दिखाएँ',cdd:'दिन',chh:'घंटे',cmm:'मिनट',css:'सेकंड',
  days:'विवाह के कार्यक्रम',days2:'एक के लिए आइए, सबमें रुक जाइए',ven:'विवाह स्थल',dir:'रास्ता देखें',
- q:'क्या आप आ रहे हैं?',q2:'आपके जवाब से हमें सबके ठहरने और खाने का इंतज़ाम करने में मदद मिलेगी।',by:'आपको किसने बुलाया है?',sides:'स्वाति का परिवार',sidea:'अनुज का परिवार',
+ q:'क्या आप आ रहे हैं?',q2:'आपके जवाब से हमें सबके ठहरने और खाने का इंतज़ाम करने में मदद मिलेगी।',
+ plea:'ज़रूर ज़रूर आइएगा — हम आपके साथ जश्न मनाने का बेसब्री से इंतज़ार कर रहे हैं!',
+ by:'आपको किसने बुलाया है?',sides:'स्वाति का परिवार',sidea:'अनुज का परिवार',
  lname:'आपका नाम',pname:'नाम या परिवार का नाम',lphone:'फ़ोन नंबर, ताकि ठहरने की जानकारी भेज सकें',
  come:'क्या आप आएँगे?',cy:'हाँ, ज़रूर आएँगे',cm:'अभी तय नहीं',cn:'माफ़ कीजिए, नहीं आ पाएँगे',
  many:'आप कितने लोग आएँगे?',ladults:'बड़े',lkids:'बच्चे',u12:'12 साल से कम',a1:'एक बड़ा कम करें',a2:'एक बड़ा जोड़ें',c1:'एक बच्चा कम करें',c2:'एक बच्चा जोड़ें',
  which:'किन कार्यक्रमों में शामिल होंगे?',stay:'क्या ठहरने की व्यवस्था चाहिए?',sy:'हाँ, व्यवस्था कर दें',sn:'नहीं, हमारा इंतज़ाम है',
  larr:'आने की तारीख',llea:'जाने की तारीख',lcity:'कौन-सा शहर?',from:'आप कहाँ से आ रहे हैं?',ncr:'दिल्ली NCR (नोएडा, दिल्ली, गुरुग्राम, गाज़ियाबाद, फ़रीदाबाद)',outncr:'NCR से बाहर',pcity:'शहर',lmsg:'और कुछ बताना चाहेंगे?',pmsg:'खाने की ज़रूरत, बुज़ुर्गों के लिए मदद, या बस एक शुभकामना',
  save:'जवाब भेजें',wa:'WhatsApp पर जवाब भेजें',copy:'जवाब कॉपी करें',note:'WhatsApp में आपका जवाब लिखा हुआ खुलेगा। वहाँ भेजें दबाएँ।',
- d1:'आपका जवाब मिल गया',again:'जवाब बदलें',f1:'जल्द मिलते हैं',f2:'सप्रेम, अनुज और स्वाति',f3:'समय और स्थान जल्द बताएँगे।'};
+ d1:'आपका जवाब मिल गया',again:'जवाब बदलें',f1:'जल्द मिलते हैं',f2:'सप्रेम, अनुज और स्वाति',f3:'हल्दी की तारीख़ और विवाह का समय जल्द बताएँगे।'};
 const SAY={en:{noname:'Please add your name.',nocome:'Please tell us if you are coming.',dates:'The leaving date is before the arriving date.',
   busy:'Sending…',fail:'Your reply was not saved. Check your internet and try again, or send it on WhatsApp.',copied:'Reply copied',nocopy:'Copying is blocked here. Use the WhatsApp button.',
   yes:'We are so happy you are coming.',maybe:'Come back to this page when you know, and change your reply.',no:'We will miss you. Thank you for telling us.',
@@ -417,14 +426,20 @@ const speak=l=>{lang=l;document.documentElement.lang=l;
   for(const p of parts)p.f(p.e,l==='hi'?HI[p.k]:p.en);
   const I=INFO[l],S=SAY[l],full={day:'numeric',month:'long',year:'numeric'},a=DATES[0],z=DATES[DATES.length-1];
   $('dbig').textContent=!a?I.date:a===z?on(a,full):a.slice(0,7)===z.slice(0,7)?on(a,{day:'numeric'})+S.both+on(z,full):on(a,full)+S.both+on(z,full);
-  $('dplace').textContent=I.venue;$('vname').textContent=I.venue;$('vcity').textContent=I.city;$('sfam').textContent=I.sfam;$('afam').textContent=I.afam;
+  $('dplace').textContent=I.venue;$('sfam').textContent=I.sfam;$('afam').textContent=I.afam;
+  $('venues').querySelectorAll('.box').forEach((box,i)=>{
+    const v=VENUES.length?VENUES[i]:{venue:I.venue,map:MAP,ids:[]};
+    box.querySelector('h3').textContent=v.venue||I.venue;
+    box.querySelector('p').textContent=v.ids.length?v.ids.map(id=>MINE.find(d=>d.id===id)[l][0]).join(' · '):I.city;
+    const a=box.querySelector('a');
+    if(v.map&&v.map.startsWith('https://')){a.href=v.map;a.textContent=l==='hi'?HI.dir:'Get directions';a.hidden=false}else a.hidden=true
+  });
   GROUPS.forEach((g,i)=>{const c=$('days').children[i],q=x=>c.querySelector(x);
     q('.medal b').textContent=g.date?on(g.date,{day:'numeric'}):'✦';q('.medal span').textContent=g.date?on(g.date,{month:'short'}):'';
     q('.dn').textContent=!g.date?S.later:DATES.length>1?S.dayn[i]:'';q('h3').textContent=g.date?on(g.date,{weekday:'long',...full}):S.tba;
     c.querySelectorAll('.ev').forEach((e,j)=>e.querySelectorAll('h4,p').forEach((x,k)=>x.textContent=g.ev[j][l][k]))});
   MINE.forEach(d=>$('fx-'+d.id).nextSibling.textContent=d[l][0]);
   for(const b of['to-en','to-hi'])$(b).setAttribute('aria-pressed',b.endsWith(l));tick()};
-if(MAP.startsWith('https://')){$('map').href=MAP;$('map').hidden=false}
 
 /* Countdown */
 const tick=()=>{const t=START?START-Date.now():NaN,f=(id,v)=>$(id).textContent=v;
